@@ -1,0 +1,35 @@
+# AGENTS.md
+
+This file provides guidance to Codex (Codex.ai/code) when working with code in this repository.
+
+## Project state
+
+- `src/index.js` is a working CLI (`npm run orchestrate -- "<objective>"`) implementing the two-model orchestration pipeline described below.
+- `jobs/`, `prompts/`, and `logs/` still exist as empty directories — not yet wired into any code.
+- `npm test` is a placeholder (`exit 1`) — no test framework is configured.
+- No git commits exist yet.
+
+## Architecture: two-model orchestration pipeline
+
+`src/index.js` is a single-file CLI with no framework, server, or persistence layer. It takes a plain-language objective from argv and pipes it through two model calls in sequence:
+
+1. **ARCHITECT (OpenAI, `chat.completions.create` with `response_format: json_object`)** — converts the raw objective into a structured execution spec: `{ objective, requirements, constraints, acceptanceCriteria, implementationInstructions }`.
+2. **Zod validation** — the architect's JSON output is parsed and validated against `ExecutionSpecSchema` in `src/index.js` before it's trusted. Malformed/missing fields fail loudly with the raw model output included in the error.
+3. **OPERATOR PLANNER (Anthropic, `messages.create`)** — receives the validated spec and returns a free-text implementation plan intended to be handed directly to Codex for execution. This output is not schema-validated (only the architect's structured JSON is).
+
+Both stages' outputs are printed to stdout under `ARCHITECT SPEC` / `OPERATOR PLAN` headers. There is no retry logic, caching, or job/log persistence — `jobs/` and `logs/` are unused by this code path.
+
+Model IDs are overridable via `OPENAI_MODEL` / `ANTHROPIC_MODEL` env vars (defaults: `gpt-5.6-sol` and `Codex-sonnet-5` respectively, set as constants near the top of `src/index.js`).
+
+## Commands
+
+- `npm run orchestrate -- "<objective>"` — run the full pipeline end to end (requires real `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` values in `.env`).
+- `node --check src/index.js` — syntax check without running anything (no API keys needed).
+- Running `node src/index.js` with no objective, or with objective but no API keys, exercises the clean-failure paths without any network calls.
+
+## Dependencies
+
+- `@anthropic-ai/sdk` and `openai` — one call each per orchestration run (architect + operator planner).
+- `zod` — validates the architect's structured JSON output only.
+- `dotenv` — loads `.env` (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, optional `OPENAI_MODEL`/`ANTHROPIC_MODEL` overrides), loaded with `{ quiet: true }` to avoid banner noise in CLI output.
+- CommonJS module system (`"type": "commonjs"` in `package.json`).
