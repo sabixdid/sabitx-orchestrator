@@ -33,3 +33,22 @@ Model IDs are overridable via `OPENAI_MODEL` / `ANTHROPIC_MODEL` env vars (defau
 - `zod` — validates the architect's structured JSON output only.
 - `dotenv` — loads `.env` (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, optional `OPENAI_MODEL`/`ANTHROPIC_MODEL` overrides), loaded with `{ quiet: true }` to avoid banner noise in CLI output.
 - CommonJS module system (`"type": "commonjs"` in `package.json`).
+
+
+## Active mission
+
+The current active execution mission is:
+
+`jobs/sabitinc-sabitx-immersive-v3.md`
+
+When asked to continue the SABITINC / SABITX build, read that file first and treat it as the authoritative execution brief.
+
+Execution priorities:
+1. Preserve the working SABITINC Squarespace V2 and improve it rather than rebuilding from scratch.
+2. Finish CTA, partner, link, and social identity/feed polish.
+3. Recover and canonicalize the actual SABITX.RUN runtime source.
+4. Attach and verify `sabitx.run` before changing public status to LIVE.
+5. Upgrade SABITX.com as the technical systems layer and connect all three surfaces.
+6. Use Claude as the primary operator; report verified results, not design-only prose.
+
+Do not stop at planning when connected tools permit execution.
