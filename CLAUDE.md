@@ -5,9 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project state
 
 - `src/index.js` is a working CLI (`npm run orchestrate -- "<objective>"`) implementing the two-model orchestration pipeline described below.
-- `jobs/`, `prompts/`, and `logs/` still exist as empty directories — not yet wired into any code.
+- `jobs/` contains active execution briefs; `prompts/` and `logs/` are not yet wired into the CLI code path.
 - `npm test` is a placeholder (`exit 1`) — no test framework is configured.
-- No git commits exist yet.
 
 ## Architecture: two-model orchestration pipeline
 
@@ -34,14 +33,23 @@ Model IDs are overridable via `OPENAI_MODEL` / `ANTHROPIC_MODEL` env vars (defau
 - `dotenv` — loads `.env` (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, optional `OPENAI_MODEL`/`ANTHROPIC_MODEL` overrides), loaded with `{ quiet: true }` to avoid banner noise in CLI output.
 - CommonJS module system (`"type": "commonjs"` in `package.json`).
 
+## Immediate P0 hotfix
+
+Before continuing the broader SABITINC / SABITX mission, read and execute:
+
+`jobs/sabitinc-mobile-header-core-hotfix-2026-09-03.md`
+
+This is a targeted Squarespace mobile composition regression. Preserve the approved art direction. Do not redesign the homepage, introduce a second animation engine, or stop at a prose plan. Inspect the real DOM and existing `sx-artdirection` implementation, create a rollback snapshot, apply the smallest mobile-only correction, capture the required 390/375 visual proof, and honor the publish gate in the job.
+
+Claude is the primary execution operator for this hotfix. Return verified selectors, code changes, screenshots, console/overflow status, rollback location, and publish state.
 
 ## Active mission
 
-The current active execution mission is:
+After the P0 hotfix passes, resume the broader execution mission:
 
 `jobs/sabitinc-sabitx-immersive-v3.md`
 
-When asked to continue the SABITINC / SABITX build, read that file first and treat it as the authoritative execution brief.
+When asked to continue the SABITINC / SABITX build, read the P0 hotfix first if it remains open, then treat the broader mission as the authoritative execution brief.
 
 Execution priorities:
 1. Preserve the working SABITINC Squarespace V2 and improve it rather than rebuilding from scratch.
